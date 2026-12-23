@@ -19,10 +19,10 @@ public class LinkClassifierTest {
         check("LTE 1 bande", 0, s);
 
         s = snap(13); s.cells.add(lte(1, 1650, 10)); s.cells.add(lte(2, 6400, 11));
-        check("LTE CA 2 bandes", 2, s);
+        check("LTE CA 2 bandes", 3, s);
 
         s = snap(19); s.cells.add(lte(1, 1650, 10)); s.cells.add(lte(2, 3050, 12)); s.cells.add(lte(2, 6400, 11));
-        check("LTE CA 3 bandes", 2, s);
+        check("LTE CA 3 bandes", 3, s);
 
         s = snap(13); s.cells.add(lte(1, 1650, 10)); s.cells.add(lte(2, 1650, 10));
         check("doublon UL/DL même cellule", 0, s);
@@ -82,7 +82,7 @@ public class LinkClassifierTest {
         check("hors service", 0, s);
 
         s = snap(13); s.pccKnown = false; s.displayOverride = 1;
-        check("CA via DisplayInfo (PCC jamais reçu)", 2, s);
+        check("CA via DisplayInfo (PCC jamais reçu)", 3, s);
 
         s = snap(13); s.pccKnown = true; s.displayOverride = 1; s.cells.add(lte(1, 1650, 10));
         check("DisplayInfo dit CA mais PCC dit 1 seule bande -> normal", 0, s);

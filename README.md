@@ -5,8 +5,8 @@ reflète la connexion réelle, de façon fiable et instantanée.
 
 | Situation réelle | Icône affichée |
 |---|---|
-| ≥ 2 porteuses LTE agrégées | **5G E** |
-| LTE + 5G NSA (n28, n1, n78… n'importe quelle bande NR) | **5G E** |
+| ≥ 2 porteuses LTE agrégées | **4G+ / LTE+** (icône stock, jamais 5G E) |
+| LTE + 5G NSA **CONNECTED** + porteuse NR présente (n28, n1, n78…) | **5G E** |
 | 5G **SA** sur **n78** | **5G+ / UC / UW** (artwork « avancée » choisi dans l'app) |
 | 5G SA hors n78, LTE simple, autre | icône normale |
 
@@ -24,7 +24,7 @@ reflète la connexion réelle, de façon fiable et instantanée.
 base/                          APK d'origine (non modifié)
 patch/src/.../LinkClassifier   logique de décision pure (testée)
 patch/src/.../N78Monitor       remplace N78Monitor d'origine (mêmes méthodes package-private)
-patch/stubs/.../N78Drawable    stub de compilation (jamais inclus dans l'APK)
+patch/src/.../N78Drawable     remplace N78Drawable (4e artwork 4G+, fit() corrigé)
 patch/test/                    tests unitaires (20 cas)
 tools/repack.py                injecte le dex du patch en classes.dex
 .github/workflows/build.yml    build + signature

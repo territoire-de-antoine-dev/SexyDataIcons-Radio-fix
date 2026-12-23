@@ -43,9 +43,8 @@ jobs:
       # 3) Compilation du patch (N78Monitor + LinkClassifier) puis dexage
       - name: Compiler et dexer le patch
         run: |
-          mkdir -p build/stubs build/classes build/dex
-          javac --release 17 -d build/stubs -cp "$ANDROID_JAR" patch/stubs/com/demo/boldneticons/N78Drawable.java
-          javac --release 17 -Xlint:-deprecation -d build/classes -cp "$ANDROID_JAR:build/stubs" patch/src/com/demo/boldneticons/*.java
+          mkdir -p build/classes build/dex
+          javac --release 17 -Xlint:-deprecation -d build/classes -cp "$ANDROID_JAR" patch/src/com/demo/boldneticons/*.java
           "$BT/d8" --release --min-api 31 --lib "$ANDROID_JAR" --output build/dex $(find build/classes -name '*.class')
           ls -l build/dex
 

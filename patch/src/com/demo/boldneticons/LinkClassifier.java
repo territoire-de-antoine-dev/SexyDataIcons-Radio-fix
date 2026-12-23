@@ -10,7 +10,8 @@ import java.util.Set;
  * d'un instantané de l'état radio. Testable sur PC (voir patch/test).
  *
  * Règles voulues :
- *  - EVOLUTION (5G E) : >= 2 porteuses LTE agrégées, OU LTE + 5G NSA (n'importe quelle bande NR)
+ *  - LTE_PLUS (4G+/LTE+) : >= 2 porteuses LTE agrégées
+ *  - EVOLUTION (5G E) : LTE + 5G NSA réellement connecté (n'importe quelle bande NR)
  *  - ADVANCED (5G+ / UC / UW) : 5G SA connecté sur n78
  *  - NORMAL : tout le reste
  */
@@ -19,6 +20,7 @@ final class LinkClassifier {
     static final int NORMAL = 0;
     static final int ADVANCED = 1;
     static final int EVOLUTION = 2;
+    static final int LTE_PLUS = 3;
 
     static final int RAT_LTE = 13;
     static final int RAT_LTE_CA = 19;
@@ -150,10 +152,10 @@ final class LinkClassifier {
             }
             int carriers = distinctCount(lte);
             if (carriers >= 2) {
-                return new Decision(EVOLUTION, "LTE agrégée x" + carriers);
+                return new Decision(LTE_PLUS, "LTE agrégée x" + carriers);
             }
             if (!s.pccKnown && (s.displayOverride == OVR_LTE_CA || s.displayOverride == OVR_LTE_ADV_PRO)) {
-                return new Decision(EVOLUTION, "LTE CA (indice d'affichage, PCC absent)");
+                return new Decision(LTE_PLUS, "LTE CA (indice d'affichage, PCC absent)");
             }
             return new Decision(NORMAL, "LTE simple");
         }

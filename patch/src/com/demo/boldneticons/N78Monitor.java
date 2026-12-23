@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 
 /**
- * Remplace le N78Monitor d'origine (4.9.18).
+ * Remplace le N78Monitor d'origine (modes : 0 normal, 1 5G+, 2 5G E NSA, 3 4G+ LTE agrégée) (4.9.18).
  * Même API package-private pour Hook / N78Drawable / RadioReport, mais :
  *  - état persistant : un PCC / ServiceState reçu n'est JAMAIS effacé par un autre événement ;
  *  - source supplémentaire : TelephonyDisplayInfo (ce que l'OS utilise pour 5G / 5G+ / 4G+) ;
@@ -309,7 +309,8 @@ public final class N78Monitor {
     }
 
     static String label(int m) {
-        return m == LinkClassifier.ADVANCED ? "5G+ (n78 SA)" : m == LinkClassifier.EVOLUTION ? "5G E" : "normal";
+        return m == LinkClassifier.ADVANCED ? "5G+ (n78 SA)" : m == LinkClassifier.EVOLUTION ? "5G E (NSA)"
+                : m == LinkClassifier.LTE_PLUS ? "4G+ (LTE agrégée)" : "normal";
     }
 
     // ------------------------------------------------------------------ robustesse
